@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe8f0" />
+  <title>A little surprise for Beauty 💗</title>
+  <style>
+    :root{--pink:#ff8fb1;--rose:#f56f9c;--peach:#ffd6c7;--lav:#e8dcff;--cream:#fffaf5;--ink:#69465b;--deep:#8d5470}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:linear-gradient(145deg,#fff2f5 0%,#fff8ee 48%,#f5edff 100%);overflow-x:hidden}
+    button{font:inherit;cursor:pointer;border:0}
+    .floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .floaty{position:absolute;bottom:-50px;opacity:.65;animation:rise linear forwards;filter:drop-shadow(0 3px 5px #e99ab455)}
+    @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+    .wrap{position:relative;z-index:1;width:min(920px,92%);margin:auto;padding:28px 0 60px}
+    .hero{text-align:center;padding:38px 18px 24px}
+    .eyebrow{display:inline-block;background:#fff9;border:1px solid #ffd2e0;border-radius:999px;padding:8px 15px;font-size:.85rem;letter-spacing:.04em;color:#a45f7b}
+    h1{font-size:clamp(2.8rem,9vw,5.8rem);line-height:1.02;margin:22px 0 12px;color:#e8759d;text-shadow:3px 4px 0 #fff,0 9px 24px #e9a1bb55}
+    .subtitle{font-size:clamp(1rem,3vw,1.2rem);max-width:570px;margin:0 auto;color:#93677d;line-height:1.7}
+    .card{background:#ffffffc9;border:1px solid #fff;box-shadow:0 18px 55px #d99ab52b;border-radius:28px;padding:clamp(20px,5vw,38px);margin:20px auto;backdrop-filter:blur(8px)}
+    .center{text-align:center}
+    .btn{background:linear-gradient(135deg,#ff9fbd,#f47da4);color:white;padding:14px 23px;border-radius:999px;font-weight:800;box-shadow:0 8px 20px #ed8cac55;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px #ed8cac77}
+    .btn.secondary{background:#fff;color:#c36589;border:1px solid #ffd1df;box-shadow:none}
+    .btn:focus-visible{outline:3px solid #9b6bff;outline-offset:3px}
+    .small{font-size:.9rem;color:#a47d91}
+    .hidden{display:none!important}
+    .section-title{font-size:clamp(1.5rem,5vw,2.2rem);color:#d86f96;margin:0 0 10px}
+    .gift{font-size:5.5rem;display:inline-block;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 10px 8px #db8ba544)}
+    @keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+    .gift.open{animation:pop .55s ease}
+    @keyframes pop{50%{transform:scale(1.35) rotate(-10deg)}}
+    .surprise-text{line-height:1.8;font-size:1.05rem;max-width:620px;margin:12px auto 0}
+    .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .reason{background:linear-gradient(145deg,#fff1f5,#fff9f1);border:1px solid #ffe1e9;border-radius:20px;padding:18px 12px;min-height:120px;display:grid;place-content:center;gap:8px}
+    .reason b{color:#cb6c90}
+    .reason span{font-size:1.8rem}
+    .letter{background:#fffafc;border:1px dashed #f3a9c1;border-radius:20px;padding:22px;text-align:left;line-height:1.9;white-space:pre-line}
+    .cake{font-size:5rem;line-height:1.2;margin:8px}
+    .candles{font-size:1.6rem;letter-spacing:8px;color:#ff9c56;margin-bottom:8px}
+    .photo-note{background:#f8efff;border-radius:18px;padding:15px;margin-top:18px;color:#85658f;font-size:.9rem}
+    footer{text-align:center;padding:22px 10px;color:#ae8197;font-size:.9rem}
+    .heart-pop{position:fixed;z-index:9;pointer-events:none;animation:heartpop 1.1s ease-out forwards;font-size:24px}
+    @keyframes heartpop{to{transform:translate(var(--dx),-120px) scale(.4) rotate(35deg);opacity:0}}
+    .confetti{position:fixed;z-index:10;top:-15px;width:9px;height:14px;animation:fall 2.8s linear forwards;pointer-events:none}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+    @media(max-width:620px){.reasons{grid-template-columns:1fr}.reason{min-height:90px}.wrap{padding-top:12px}.hero{padding-top:28px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="floaties" id="floaties" aria-hidden="true"></div>
+  <main class="wrap">
+    <header class="hero">
+      <span class="eyebrow">✿ a tiny corner of the internet, made just for you ✿</span>
+      <h1>Happy Birthday,<br>Beauty! 💗</h1>
+      <p class="subtitle">I made you a little something. Take a deep breath, tap the button, and let the surprises begin.</p>
+    </header>
+
+    <section class="card center" id="welcome">
+      <div class="gift" id="gift">🎁</div>
+      <h2 class="section-title">A present with your name on it</h2>
+      <p class="surprise-text">There are no ordinary gifts in this little box… only smiles, sweet words, and a whole lot of affection.</p>
+      <p style="margin:24px 0 8px"><button class="btn" id="openGift">Open your surprise ✨</button></p>
+      <p class="small">Psst… keep tapping around. There are more little surprises.</p>
+    </section>
+
+    <section class="card center hidden" id="reveal" aria-live="polite">
+      <div style="font-size:2.6rem">🌷 🦋 🌸</div>
+      <h2 class="section-title">A little reminder for you</h2>
+      <p class="surprise-text">Beauty, I hope today brings you the same warmth and happiness that you bring into the lives around you. Keep being wonderfully you. You deserve gentle days, big dreams, and countless reasons to smile. 💕</p>
+      <div class="reasons">
+        <div class="reason"><span>🌟</span><b>Your sparkle</b><small>One of a kind.</small></div>
+        <div class="reason"><span>🌼</span><b>Your smile</b><small>Instant sunshine.</small></div>
+        <div class="reason"><span>🫶</span><b>Your heart</b><small>So very special.</small></div>
+      </div>
+    </section>
+
+    <section class="card center">
+      <h2 class="section-title">A tiny birthday game 🎀</h2>
+      <p class="surprise-text">Tap the button and discover a random little birthday wish.</p>
+      <div id="wish" style="font-size:1.15rem;font-weight:800;color:#c96d91;min-height:58px;display:grid;place-items:center;margin:12px 0">Your wish is waiting…</div>
+      <button class="btn secondary" id="wishBtn">Give me a wish 💌</button>
+    </section>
+
+    <section class="card center">
+      <h2 class="section-title">Make a wish, birthday girl! 🎂</h2>
+      <div class="candles" id="flames" aria-label="Birthday candles">🕯️ 🕯️ 🕯️</div>
+      <div class="cake">🎂</div>
+      <p class="surprise-text">Tap below to blow out the candles and send your wish into the universe.</p>
+      <button class="btn" id="blowBtn">Blow the candles ✨</button>
+      <p class="small" id="candleMsg" aria-live="polite"></p>
+    </section>
+
+    <section class="card center">
+      <h2 class="section-title">One little letter for you 💗</h2>
+      <p class="small">Open it whenever you need a smile.</p>
+      <button class="btn secondary" id="letterBtn">Open your letter 💌</button>
+      <div class="letter hidden" id="letter" style="margin-top:18px">Dear Beauty,
+
+Happy birthday! I hope this new year of your life is full of lovely surprises, peaceful moments, exciting adventures, and dreams coming true.
+
+Thank you for being you. Never forget how special you are, and never stop smiling.
+
+With lots of love,
+Someone who wanted to make your day a little sweeter. 💕</div>
+    </section>
+
+    <section class="card center">
+      <h2 class="section-title">The last surprise… for now 🥹</h2>
+      <p class="surprise-text">If I could wrap one thing up for you, it would be a whole year of happiness.</p>
+      <button class="btn" id="finalBtn">Send me a little love 💖</button>
+      <p class="small" id="finalMsg" aria-live="polite"></p>
+    </section>
+    <footer>Made with ♡, just for Beauty · Have the sweetest birthday!</footer>
+  </main>
+
+  <script>
+    // PERSONALISE HERE: edit these words before sharing the website.
+    const recipientName = "Beauty";
+
+    const floaties = document.getElementById('floaties');
+    const symbols = ['♡','✿','💗','✨','🌸'];
+    function makeFloaty(){
+      const el=document.createElement('span'); el.className='floaty';
+      el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      el.style.left=Math.random()*100+'%'; el.style.fontSize=(14+Math.random()*18)+'px';
+      el.style.animationDuration=(8+Math.random()*8)+'s'; floaties.appendChild(el);
+      setTimeout(()=>el.remove(),17000);
+    }
+    for(let i=0;i<14;i++) setTimeout(makeFloaty,i*350);
+    setInterval(makeFloaty,850);
+
+    function heartBurst(x=innerWidth/2,y=innerHeight/2){
+      for(let i=0;i<12;i++){
+        const h=document.createElement('span'); h.className='heart-pop'; h.textContent=['💗','💕','💖','♡'][i%4];
+        h.style.left=x+'px'; h.style.top=y+'px'; h.style.setProperty('--dx',(Math.random()*180-90)+'px');
+        document.body.appendChild(h); setTimeout(()=>h.remove(),1200);
+      }
+    }
+    function confetti(){
+      for(let i=0;i<90;i++){
+        const c=document.createElement('i'); c.className='confetti';
+        c.style.left=Math.random()*100+'vw'; c.style.background=['#ff8fb1','#ffd166','#c8a7ff','#9ee6cf','#ffb7a1'][i%5];
+        c.style.animationDelay=(Math.random()*.7)+'s'; c.style.transform=`rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(c); setTimeout(()=>c.remove(),3700);
+      }
+    }
+    document.getElementById('openGift').addEventListener('click',e=>{
+      document.getElementById('gift').classList.add('open');
+      document.getElementById('reveal').classList.remove('hidden');
+      e.currentTarget.textContent='Surprise opened! 💝'; e.currentTarget.disabled=true;
+      confetti(); heartBurst();
+      document.getElementById('reveal').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    const wishes=[
+      'May your days be as pretty as your dreams. 🌷',
+      'May good things find you again and again. ✨',
+      'May you always have a reason to smile. 💗',
+      'May this year bring you beautiful new memories. 🦋',
+      'May every little wish in your heart bloom. 🌸',
+      'May you feel loved, celebrated, and appreciated. 🎀'
+    ];
+    document.getElementById('wishBtn').addEventListener('click',e=>{
+      document.getElementById('wish').textContent=wishes[Math.floor(Math.random()*wishes.length)];
+      heartBurst(e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+    });
+    let blown=false;
+    document.getElementById('blowBtn').addEventListener('click',()=>{
+      const flames=document.getElementById('flames'); const msg=document.getElementById('candleMsg');
+      if(!blown){flames.textContent='💨 💨 💨';msg.textContent='Wish sent! May it come true. 💫';blown=true;confetti();}
+      else{flames.textContent='🕯️ 🕯️ 🕯️';msg.textContent='The candles are glowing again. Make another wish!';blown=false;}
+    });
+    document.getElementById('letterBtn').addEventListener('click',e=>{
+      const letter=document.getElementById('letter'); letter.classList.toggle('hidden');
+      e.currentTarget.textContent=letter.classList.contains('hidden')?'Open your letter 💌':'Close your letter 💗';
+      if(!letter.classList.contains('hidden')) heartBurst();
+    });
+    document.getElementById('finalBtn').addEventListener('click',e=>{
+      document.getElementById('finalMsg').textContent='A big virtual hug for you, '+recipientName+'! 🤗💗';
+      confetti(); heartBurst(e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+    });
+  </script>
+</body>
+</html>
